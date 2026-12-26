@@ -17,7 +17,7 @@ import unicodedata
 from decimal import Decimal
 
 URL = re.compile(r"https?://[^\s，。、）」』】＞>）\]]+")
-LIST_NO = re.compile(r"^[ \t]*(?:\d{1,2}[.)、]|[一二三四五六七八九十]{1,3}、)(?!\d)", re.M)     # 條列編號，不是內容
+LIST_NO = re.compile(r"^[ \t]*(?:\d{1,2}[.)、]|[一二三四五六七八九十]{1,3}、|第[一二三四五六七八九十]{1,3}(?:個|點|件|項)?[，、：:])(?!\d)", re.M)     # 條列編號，不是內容
 CODE = re.compile(r"```.*?```|`[^`\n]+`|(?<![\w-])--[a-z][a-z0-9-]{2,}", re.S)
 QUOTE = re.compile(r"「([^「」\n]+)」|『([^『』\n]+)』|“([^”\n]+)”")
 QUOTE_MIN = 12      # 短的「」多半是強調，不是引述；全列會太吵
