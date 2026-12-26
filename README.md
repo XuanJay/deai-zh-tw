@@ -6,6 +6,9 @@
 
 > 請 AI 潤稿，語氣順了，價格卻不見了。這個 skill 就是為了抓這種事。
 
+> **早期版本（0.1.0）**：只在一台 Windows 電腦上，用兩篇稿完整測過 Claude Code 和 Codex。
+> **還沒測**：ChatGPT、macOS、Linux。改完請自己再讀一遍，遇到問題歡迎開 issue。
+
 ## 它做什麼
 
 1. **鎖住事實**：先記下數字、日期、網址、原話和「可能」這類條件
@@ -57,15 +60,15 @@ git clone https://github.com/XuanJay/deai-zh-tw.git "$HOME/.agents/skills/deai"
 $deai 貼上你的文案
 ```
 
-上面的安裝指令適用 macOS、Linux 和 Windows PowerShell。目前只在 Windows 實測過。
+安裝指令在 Windows 測過。macOS 和 Linux 照理可以用同一行，**但還沒實測**。
 
 **Windows 上的 Codex 可能找不到 Python**，因為它在隔離環境裡執行，看不到只裝給你自己帳號的 Python。改寫照樣能用，它會寫「程式核對：沒有執行」。這時請自己在終端機跑[核對程式](#單獨使用核對程式)。
 
 ### ChatGPT
 
-打開 [chatgpt-prompt.md](chatgpt-prompt.md)，整份複製貼進對話，再貼上你的文案。不用安裝，但不會跑核對程式。
+打開 [chatgpt-prompt.md](chatgpt-prompt.md)，整份複製貼進對話，再貼上你的文案。不用安裝，但不會跑核對程式。**這個做法還沒實測。**
 
-ChatGPT 叫 skill 是用 `@`，不是 `$`。官方文件說桌面版可以用單獨的 skill，**這個 repo 還沒在 ChatGPT 桌面版實測**。
+ChatGPT 叫 skill 是用 `@`，不是 `$`。官方文件說桌面版可以用單獨的 skill，**這個做法也還沒實測**。
 
 ### 更新和移除
 
