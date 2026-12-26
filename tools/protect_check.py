@@ -5,7 +5,7 @@
     python protect_check.py 原文.txt 改寫版.txt --quiet     # 只印有問題的類別
 
 會擋（回傳 1）：數字、網址、程式碼與指令旗標不見了，或憑空多出來。
-只提醒：數字順序或單位變了、引號內的原話、表示「不確定」的詞變少。
+只提醒：數字順序或單位變了、引號內的原話、表示「不確定」的詞變多或變少。
 查不到：專有名詞被換掉、立場變了、沒帶數字的事實被改。這些要自己看。
 """
 import argparse
@@ -17,6 +17,7 @@ import unicodedata
 from decimal import Decimal
 
 URL = re.compile(r"https?://[^\s，。、）」』】＞>）\]]+")
+LIST_NO = re.compile(r"^[ \t]*(?:\d{1,2}[.)、]|[一二三四五六七八九十]{1,3}、)(?!\d)", re.M)     # 條列編號，不是內容
 CODE = re.compile(r"```.*?```|`[^`\n]+`|(?<![\w-])--[a-z][a-z0-9-]{2,}", re.S)
 QUOTE = re.compile(r"「([^「」\n]+)」|『([^『』\n]+)』|“([^”\n]+)”")
 QUOTE_MIN = 12      # 短的「」多半是強調，不是引述；全列會太吵
@@ -35,7 +36,7 @@ _DIGIT = {c: i for i, c in enumerate("零一二三四五六七八九")} | {"〇"
 _ARTICLE_UNITS = {"個", "種", "次", "位", "件", "條", "項", "家", "名", "支", "篇", "張", "則",
                   "本", "組", "台", "臺", "步", "題", "點", "頁", "關", "集", "期", "堂", "階", "天", "日"}
 
-# 這些詞少了，常常代表「可能」被改成「一定」，或「計畫」被改成「已經」
+# 少了，可能是「可能」被改成「一定」；多了，可能是替作者加了他沒說的保留
 HEDGES = ("可能", "也許", "或許", "大約", "大概", "約", "至少", "最多", "以上", "以下", "超過", "不到",
           "尚未", "還沒", "預計", "計畫", "打算", "據說", "目前", "除非", "只有", "不一定", "不保證")
 
@@ -76,7 +77,7 @@ def _key(v: Decimal, unit: str) -> str:
 
 def numbers(text: str):
     """依出現順序回傳 [(key, 單位, 原字串, 是不是冠詞)]。"""
-    t = CODE.sub(" ", URL.sub(" ", text))
+    t = LIST_NO.sub(" ", CODE.sub(" ", URL.sub(" ", text)))
     t = "".join(unicodedata.normalize("NFKC", c) if "０" <= c <= "９" else c for c in t)
     found = []
     for m in _ARABIC.finditer(t):
@@ -177,8 +178,8 @@ def check_hedges(before, after):
     for w in HEDGES:
         rx = re.compile(r"(?<![大條契合制節])約(?![定會束])" if w == "約" else re.escape(w))
         nb, na = len(rx.findall(before)), len(rx.findall(after))
-        if na < nb:
-            out.append(f"「{w}」{nb}→{na}")
+        if na != nb:
+            out.append(f"「{w}」{nb}→{na}　{'變少：有沒有說得太肯定' if na < nb else '變多：有沒有多加原文沒有的保留'}")
     return out
 
 

@@ -57,7 +57,9 @@ git clone https://github.com/XuanJay/deai-zh-tw.git "$HOME/.agents/skills/deai"
 $deai 貼上你的文案
 ```
 
-上面的指令在 macOS、Linux 和 Windows PowerShell 都能用。
+上面的安裝指令適用 macOS、Linux 和 Windows PowerShell。目前只在 Windows 實測過。
+
+**Windows 上的 Codex 可能找不到 Python**，因為它在隔離環境裡執行，看不到只裝給你自己帳號的 Python。改寫照樣能用，它會寫「程式核對：沒有執行」。這時請自己在終端機跑[核對程式](#單獨使用核對程式)。
 
 ### ChatGPT
 
